@@ -245,6 +245,30 @@ class BeyondMimicPolicyCfg(PolicyCfg):
         return self
 
 
+class MyCustomPolicyCfg(PolicyCfg):
+    """
+    自定义 G1 机器人策略配置
+    继承 PolicyCfg，使用 ONNX 模型推理
+    """
+    policy_type: str = "MyCustomPolicy"
+    policy_name: str = "MyCustomPolicy"
+    robot: str = "g1"
+    disable_autoload: bool = True
+    
+    max_timestep: int = -1
+    start_timestep: int = 0
+    
+    without_state_estimator: bool = True
+    override_robot_anchor_pos: bool = True
+    
+    action_scales: list[float]
+
+    @property
+    def policy_file(self) -> str:
+        policy_file = ASSETS_DIR / f"models/{self.robot}/custom_model/{self.policy_name}-final.onnx"
+        return policy_file.as_posix()
+
+
 class AsapPolicyCfg(PolicyCfg):
     policy_type: str = "AsapPolicy"
     disable_autoload: bool = True

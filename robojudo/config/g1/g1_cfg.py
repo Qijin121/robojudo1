@@ -1,4 +1,4 @@
-from robojudo.config import cfg_registry
+from robojudo.config import ASSETS_DIR, cfg_registry
 from robojudo.controller.ctrl_cfgs import (
     JoystickCtrlCfg,  # noqa: F401
     KeyboardCtrlCfg,  # noqa: F401
@@ -16,6 +16,7 @@ from .ctrl.g1_motion_ctrl_cfg import (  # noqa: F401
     G1MotionH2HCtrlCfg,
     G1MotionKungfuBotCtrlCfg,
     G1MotionTwistCtrlCfg,
+    G1MyCtrlCfg,
 )
 from .ctrl.g1_twist_redis_ctrl_cfg import G1TwistRedisCtrlCfg  # noqa: F401
 from .env.g1_dummy_env_cfg import G1DummyEnvCfg  # noqa: F401
@@ -29,6 +30,7 @@ from .policy.g1_kungfubot_policy_cfg import G1KungfuBotGeneralPolicyCfg, G1Kungf
 from .policy.g1_smooth_policy_cfg import G1SmoothPolicyCfg  # noqa: F401
 from .policy.g1_twist_policy_cfg import G1TwistPolicyCfg  # noqa: F401
 from .policy.g1_unitree_policy_cfg import G1UnitreePolicyCfg, G1UnitreeWoGaitPolicyCfg  # noqa: F401
+from .policy.my_policy_cfg import MyCustomPolicyCfg  # noqa: F401
 
 
 # ======================== Basic Configs ======================== #
@@ -200,6 +202,25 @@ class g1_beyondmimic_with_ctrl(RlPipelineCfg):
         use_motion_from_model=False,  # use motion from BeyondmimicCtrl instead of the onnx
     )
 
+
+@cfg_registry.register
+class g1_mycustom(RlPipelineCfg):
+    """
+    Custom policy + custom motion controller for MuJoCo.
+    """
+
+    robot: str = "g1"
+    env: G1MujocoEnvCfg = G1MujocoEnvCfg()
+    ctrl: list[KeyboardCtrlCfg | G1MyCtrlCfg] = [
+        KeyboardCtrlCfg(),
+        G1MyCtrlCfg(
+            motion_name="custom_npz/motion",
+        ),
+    ]
+
+    policy: MyCustomPolicyCfg = MyCustomPolicyCfg(
+        custom_policy_file=(ASSETS_DIR / "models/g1/custom_model/policy-62uy26ex-unknown.onnx").as_posix()
+    )
 
 @cfg_registry.register
 class g1_asap(RlPipelineCfg):

@@ -151,6 +151,17 @@ class BeyondMimicCtrlCfg(CtrlCfg):
 
     motion_cfg: MotionCommandCfg
 
+class MyCtrlCfg(MotionCtrlCfg):
+    ctrl_type: str = "MyCtrl"
+
+    future_steps: list[int] = [1, 2, 8, 16, 32]
+    motion_duration_second: float = 9.44
+
+    anchor_index: int = 0  # root
+    key_body_id: list[int]
+    key_joint_id: list[int]
+
+
 
 class TwistRedisCtrlCfg(CtrlCfg):
     ctrl_type: str = "TwistRedisCtrl"

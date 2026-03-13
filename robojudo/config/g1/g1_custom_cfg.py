@@ -16,6 +16,7 @@ from .ctrl.g1_motion_ctrl_cfg import (  # noqa: F401
     G1MotionH2HCtrlCfg,
     G1MotionKungfuBotCtrlCfg,
     G1MotionTwistCtrlCfg,
+    G1MyCtrlCfg,
 )
 from .ctrl.g1_twist_redis_ctrl_cfg import G1TwistRedisCtrlCfg  # noqa: F401
 from .env.g1_dummy_env_cfg import G1DummyEnvCfg  # noqa: F401
@@ -29,6 +30,7 @@ from .policy.g1_kungfubot_policy_cfg import G1KungfuBotGeneralPolicyCfg, G1Kungf
 from .policy.g1_smooth_policy_cfg import G1SmoothPolicyCfg  # noqa: F401
 from .policy.g1_twist_policy_cfg import G1TwistPolicyCfg  # noqa: F401
 from .policy.g1_unitree_policy_cfg import G1UnitreePolicyCfg, G1UnitreeWoGaitPolicyCfg  # noqa: F401
+from .policy.my_policy_cfg import MyCustomPolicyCfg  # noqa: F401
 
 # ======================== Custom Configs ======================== #
 """
